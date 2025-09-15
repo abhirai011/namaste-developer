@@ -1,22 +1,25 @@
-import RestaurantCard from "./RestaurantCard";
-import { useEffect, useState } from "react";
-import Shimmer from "./Shimmer";
-import { Link } from "react-router";
-import useOnlineStatus from "../utils/useOnlineStatus";
+import RestaurantCard, { withPromoteLabel } from './RestaurantCard';
+import { useEffect, useState } from 'react';
+import Shimmer from './Shimmer';
+import { Link } from 'react-router';
+import useOnlineStatus from '../utils/useOnlineStatus';
+
 const Body = () => {
   const [listOfRestaurants, setListOfRestaurant] = useState([]);
-  const [searchText, setSearchText] = useState("");
-  console.log("Body rendered");
+  const [searchText, setSearchText] = useState('');
+  console.log(listOfRestaurants);
   const [filteredRestaurant, setFilteredRestaurant] = useState([]);
+  //? the below code will return new component
+  const RestaurantCardPromoted = withPromoteLabel(RestaurantCard);
 
   useEffect(() => {
-    console.log("useEffect Called");
+    console.log('useEffect Called');
     fetchData();
   }, []);
 
   const fetchData = async () => {
     const data = await fetch(
-      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=12.9352403&lng=77.624532&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING"
+      'https://www.swiggy.com/dapi/restaurants/list/v5?lat=12.9352403&lng=77.624532&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING'
     );
     const json = await data.json();
 
@@ -81,9 +84,13 @@ const Body = () => {
         {filteredRestaurant.map((restaurant) => (
           <Link
             key={restaurant.info.id}
-            to={"/restaurants/" + restaurant.info.id}
+            to={'/restaurants/' + restaurant.info.id}
           >
-            <RestaurantCard resData={restaurant} />
+            {restaurant.info.avgRating > 4 ? (
+              <RestaurantCardPromoted resData={restaurant} />
+            ) : (
+              <RestaurantCard resData={restaurant} />
+            )}
           </Link>
         ))}
       </div>
