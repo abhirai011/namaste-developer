@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import Header from './components/Header';
 import Body from './components/Body';
@@ -9,6 +9,7 @@ import Error from './components/Error';
 import RestaurantMenu from './components/RestaurantMenu';
 import ChipsInput from './components/assignments/ChipsInput';
 import Shimmer from './components/Shimmer';
+import NewUserContext from './utils/UserContext';
 //Chunking
 //Code splitting
 //Dynamic Bundling
@@ -23,12 +24,27 @@ const Grocery = lazy(
 );
 const About = lazy(() => import('./components/About'));
 // const Grocery = lazy(() => import("./components/Grocery"));
-const AppLayout = () => (
-  <div className="app">
-    <Header />
-    <Outlet />
-  </div>
-);
+const AppLayout = () => {
+  const [userName, setUserName] = useState('');
+  //? Authentication
+  useEffect(() => {
+    setTimeout(() => {
+      const data = {
+        name: 'Abhijeet Kumar',
+      };
+      setUserName(data.name);
+    }, 5000);
+  }, []);
+
+  return (
+    <NewUserContext.Provider value={{ loggedInUser: userName, setUserName }}>
+      <div className="app">
+        <Header />
+        <Outlet />
+      </div>
+    </NewUserContext.Provider>
+  );
+};
 
 const appRouter = createBrowserRouter([
   {

@@ -1,13 +1,12 @@
 import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import ItemList from './ItemList';
 import { useState } from 'react';
-const RestaurantCategory = ({ data }) => {
-  const [showItems, setShowItems] = useState(false);
+const RestaurantCategory = ({ data, showItems, updateShowIndex }) => {
   const handleClick = () => {
-    console.log('click');
-    setShowItems(!showItems);
+    updateShowIndex();
   };
   // console.log(data);
+
   return (
     <div>
       {/* Accordion header */}

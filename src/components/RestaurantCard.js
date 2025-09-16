@@ -1,9 +1,12 @@
+import { useContext } from 'react';
 import { CDN_URL } from '../utils/constants';
+import NewUserContext from '../utils/UserContext';
+
 const RestaurantCard = (props) => {
   const { resData } = props;
   const { name, cuisines, avgRating, sla, costForTwo, cloudinaryImageId } =
     resData?.info;
-
+  const { loggedInUser } = useContext(NewUserContext);
   return (
     <div className="res-card" style={{ backgroundColor: '#f0f0f0' }}>
       <img
@@ -16,6 +19,7 @@ const RestaurantCard = (props) => {
       <h4>{avgRating} stars</h4>
       <h4>{sla.slaString}</h4>
       <h4>{costForTwo}</h4>
+      <h4>User: {loggedInUser}</h4>
     </div>
   );
 };

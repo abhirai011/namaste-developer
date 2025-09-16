@@ -1,12 +1,16 @@
-import { useState } from "react";
-import { LOGO_URL } from "../utils/constants";
-import { Link } from "react-router";
-import useOnlineStatus from "../utils/useOnlineStatus";
+import { useState, useContext } from 'react';
+import { LOGO_URL } from '../utils/constants';
+import { Link } from 'react-router';
+import useOnlineStatus from '../utils/useOnlineStatus';
+import NewUserContext from '../utils/UserContext';
 
 const Header = () => {
   // let btnName = "Login";
-  const [btnName, setBtnName] = useState("Login");
+  const [btnName, setBtnName] = useState('Login');
   const onlineStatus = useOnlineStatus();
+
+  const { loggedInUser } = useContext(NewUserContext);
+  console.log(loggedInUser);
   return (
     <div className="header">
       <div className="logo-container">
@@ -14,7 +18,7 @@ const Header = () => {
       </div>
       <div className="nav-items">
         <ul>
-          <li>Online Status:{onlineStatus ? "✅" : "🔴"}</li>
+          <li>Online Status:{onlineStatus ? '✅' : '🔴'}</li>
           <li>
             <Link to="/"> Home</Link>
           </li>
@@ -33,11 +37,12 @@ const Header = () => {
           <button
             className="login"
             onClick={() => {
-              btnName === "Login" ? setBtnName("Logout") : setBtnName("Login");
+              btnName === 'Login' ? setBtnName('Logout') : setBtnName('Login');
             }}
           >
             {btnName}
           </button>
+          <li className="px-4 font-bold">{loggedInUser}</li>
         </ul>
       </div>
     </div>

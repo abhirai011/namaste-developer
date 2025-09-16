@@ -7,7 +7,7 @@ import RestaurantCategory from './RestaurantCategory';
 
 function RestaurantMenu() {
   const { resId } = useParams();
-  console.log(resId);
+  const [showIndex, setShowIndex] = useState(0);
 
   const resInfo = useRestaurantMenu(resId);
 
@@ -38,10 +38,18 @@ function RestaurantMenu() {
         {cuisines.join(', ')} - {costForTwoMessage}
       </p>
 
-      {categories.map((category) => (
+      {categories.map((category, index) => (
         <RestaurantCategory
           key={category.card.card.title}
           data={category?.card?.card}
+          showItems={index === showIndex}
+          updateShowIndex={() => {
+            if (index === showIndex) {
+              setShowIndex(null);
+            } else {
+              setShowIndex(index);
+            }
+          }}
         />
       ))}
     </div>

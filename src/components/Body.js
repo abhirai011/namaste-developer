@@ -1,9 +1,9 @@
 import RestaurantCard, { withPromoteLabel } from './RestaurantCard';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import Shimmer from './Shimmer';
 import { Link } from 'react-router';
 import useOnlineStatus from '../utils/useOnlineStatus';
-
+import NewUserContext from '../utils/UserContext';
 const Body = () => {
   const [listOfRestaurants, setListOfRestaurant] = useState([]);
   const [searchText, setSearchText] = useState('');
@@ -16,6 +16,7 @@ const Body = () => {
     console.log('useEffect Called');
     fetchData();
   }, []);
+  const { setUserName, loggedInUser } = useContext(NewUserContext);
 
   const fetchData = async () => {
     const data = await fetch(
@@ -36,10 +37,7 @@ const Body = () => {
       <h1>Looks like you are offline please check your internet connect</h1>
     );
   }
-  // conditional rendering
-  // if (listOfRestaurants.length === 0) {
-  //   return <Shimmer />;
-  // }
+
   return listOfRestaurants.length === 0 ? (
     <Shimmer />
   ) : (
@@ -48,15 +46,15 @@ const Body = () => {
         <div className="search">
           <input
             type="text"
-            className="search-box"
+            className="search-box border border-black"
             value={searchText}
             onChange={(e) => {
               setSearchText(e.target.value);
             }}
           />
           <button
+            className="px-4 py-2 bg-gray-100 rounded-lg"
             onClick={() => {
-              console.log(searchText);
               const filteredRestaurantsTemp = listOfRestaurants.filter(
                 (res) => {
                   return res.info.name.toLowerCase().includes(searchText);
@@ -69,7 +67,7 @@ const Body = () => {
           </button>
         </div>
         <button
-          className="filter-btn"
+          className="filter-btn px-4 py-2 bg-gray-100 rounded-lg"
           onClick={() => {
             const filteredList = listOfRestaurants.filter(
               (res) => res.info.avgRating > 4
@@ -79,6 +77,17 @@ const Body = () => {
         >
           Top Rated Restaurants
         </button>
+
+        <div className="search">
+          <label htmlFor="userName">UserName: </label>
+          <input
+            type="text"
+            id="userName"
+            className="search-box border border-black p-2"
+            value={loggedInUser}
+            onChange={(e) => setUserName(e.target.value)}
+          />
+        </div>
       </div>
       <div className="res-container">
         {filteredRestaurant.map((restaurant) => (
