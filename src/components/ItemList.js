@@ -1,6 +1,13 @@
+import { useDispatch } from 'react-redux';
 import { CDN_URL } from '../utils/constants';
+import { addItem } from '../utils/cartSlice';
 
 const ItemList = ({ items }) => {
+  const dispatch = useDispatch();
+  const handleAddItem = (item) => {
+    // dispatch an action
+    dispatch(addItem(item));
+  };
   return (
     <div>
       {items.map((item) => (
@@ -20,7 +27,10 @@ const ItemList = ({ items }) => {
             </div>
             <p className="text-xs">{item.card.info.description}</p>
           </div>
+
+          {/* Image container with button overlay */}
           <div
+            className="relative"
             style={{
               width: '156px',
               height: '144px',
@@ -29,14 +39,21 @@ const ItemList = ({ items }) => {
             }}
           >
             <img
-              style={{ objectFit: 'cover' }}
+              className="w-full h-full object-cover"
               src={CDN_URL + item.card.info.imageId}
               alt=""
             />
+            <button
+              className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black text-white text-sm px-3 py-1 rounded-md cursor-pointer"
+              onClick={() => handleAddItem(item)}
+            >
+              Add +
+            </button>
           </div>
         </div>
       ))}
     </div>
   );
 };
+
 export default ItemList;

@@ -16,7 +16,7 @@ const Body = () => {
     console.log('useEffect Called');
     fetchData();
   }, []);
-  const { setUserName, loggedInUser } = useContext(NewUserContext);
+  const { loggedInUser, setUserName } = useContext(NewUserContext);
 
   const fetchData = async () => {
     const data = await fetch(

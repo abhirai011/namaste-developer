@@ -2,14 +2,18 @@ import React, { lazy, Suspense, useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import Header from './components/Header';
 import Body from './components/Body';
+
 import { createBrowserRouter, RouterProvider, Outlet } from 'react-router';
 // import About from "./components/About";
 import Contact from './components/Contact';
 import Error from './components/Error';
 import RestaurantMenu from './components/RestaurantMenu';
-import ChipsInput from './components/assignments/ChipsInput';
 import Shimmer from './components/Shimmer';
 import NewUserContext from './utils/UserContext';
+import Cart from './components/Cart';
+import { Provider } from 'react-redux';
+import appStore from './utils/appStore';
+
 //Chunking
 //Code splitting
 //Dynamic Bundling
@@ -30,19 +34,23 @@ const AppLayout = () => {
   useEffect(() => {
     setTimeout(() => {
       const data = {
-        name: 'Abhijeet Kumar',
+        name: 'Abhijeet',
       };
       setUserName(data.name);
-    }, 5000);
+    });
   }, []);
 
   return (
-    <NewUserContext.Provider value={{ loggedInUser: userName, setUserName }}>
+    <Provider store={appStore}>
       <div className="app">
-        <Header />
+        <NewUserContext.Provider
+          value={{ loggedInUser: userName, setUserName }}
+        >
+          <Header />
+        </NewUserContext.Provider>
         <Outlet />
       </div>
-    </NewUserContext.Provider>
+    </Provider>
   );
 };
 
@@ -62,7 +70,7 @@ const appRouter = createBrowserRouter([
           </Suspense>
         ),
       },
-      { path: '/cart', element: <ChipsInput /> },
+      { path: '/cart', element: <Cart /> },
       {
         path: '/restaurants/:resId',
         element: <RestaurantMenu />,

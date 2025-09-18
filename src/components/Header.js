@@ -3,6 +3,7 @@ import { LOGO_URL } from '../utils/constants';
 import { Link } from 'react-router';
 import useOnlineStatus from '../utils/useOnlineStatus';
 import NewUserContext from '../utils/UserContext';
+import { useSelector } from 'react-redux';
 
 const Header = () => {
   // let btnName = "Login";
@@ -10,7 +11,11 @@ const Header = () => {
   const onlineStatus = useOnlineStatus();
 
   const { loggedInUser } = useContext(NewUserContext);
-  console.log(loggedInUser);
+  // selector is a hook  selector
+  //subscribing to the store using selectore
+
+  const cartItems = useSelector((store) => store.cart.items);
+  console.log(cartItems);
   return (
     <div className="header">
       <div className="logo-container">
@@ -31,8 +36,8 @@ const Header = () => {
           <li>
             <Link to="grocery">Grocery</Link>
           </li>
-          <li>
-            <Link to="cart">Cart</Link>
+          <li className="px-4 font-bold text-xl">
+            <Link to="cart">Cart ({cartItems.length} items)</Link>
           </li>
           <button
             className="login"
